@@ -1,0 +1,50 @@
+Role: You are an expert Android security developer and performance engineer.
+Task: Generate a complete, production-ready Android (Kotlin) project for a "Stealth App Locker & File Vault" app, specifically optimized for a Google Pixel 7a.
+
+Core Requirements (Invincible & Optimized):
+
+Stealth Mode: The app's main launcher icon must open a fully functional calculator. A secret PIN (e.g., "12345") entered in the calculator unlocks the hidden management interface.
+
+App Locking:
+
+Use ProcessLifecycleOwner to detect when a protected app comes to the foreground.
+
+Intercept and show a lock screen before the protected app's UI is rendered.
+
+Authentication: Support PIN and Biometric (fingerprint) via Android Keystore.
+
+File Hiding:
+
+Allow users to select and hide files/photos from the system's MediaStore.
+
+Encrypt hidden files with AES-256-GCM before moving them to the app's private internal storage.
+
+Invincibility (Self-Protection):
+
+Implement a Device Administration component to request "prevent uninstall"权限.
+
+Add a native (C++) watchdog service that monitors the main app process and restarts it if it's force-stopped. (Provide the JNI code).
+
+Set the FLAG_SECURE on the lock screen and file manager activities to prevent screenshots.
+
+Pixel 7a Optimization (Zero Battery Impact):
+
+Avoid WakeLock, AlarmManager, or JobScheduler for background tasks.
+
+The background monitoring service must use WorkManager with the lowest possible frequency, or be triggered only by the ProcessLifecycleOwner callbacks.
+
+Ensure all file encryption/decryption is performed off the main UI thread using Kotlin Coroutines (with Dispatchers.IO).
+
+The app should not show up in the battery usage list as a top consumer.
+
+Constraints:
+
+Target SDK: 34 (Android 14)
+
+Minimum SDK: 26 (Android 8)
+
+Language: Kotlin
+
+Architecture: MVVM with Jetpack Compose
+
+Provide the complete build.gradle.kts (Module: app) with all necessary dependencies.
